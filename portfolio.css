@@ -9,10 +9,7 @@ html{
     scroll-padding-top: 90px;
 }
 
-body{
-    overflow-x: hidden;
-    background-color: #0f1b3d;
-}
+
 
 img{
     max-width: 100%;
@@ -61,9 +58,7 @@ nav{
 }
 
 .btn{
-    background: #ff3dab;
-    color: #111111;
-    border: none;
+    
     padding: 0.6rem 1.2rem;
     border-radius: 6px;
     font-weight: 600;
@@ -447,7 +442,7 @@ nav{ background: rgba(27, 37, 89, 0.85); }
 
     .service-section,
     .project-section,
-    .contact-section{
+    .cta{
         min-height: auto;
     }
 }

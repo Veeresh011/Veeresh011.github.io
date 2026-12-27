@@ -1,9 +1,25 @@
-document.getElementById('year').textContent = new Date().getFullYear();
+const year = document.getElementById('year');
+
+if (year) {
+    year.textContent = new Date().getFullYear();
+}
 
 const copyBtn = document.getElementById('copyEmail');
+
 copyBtn.addEventListener('click', async () => {
-  await navigator.clipboard.writeText('vmhosamani21@gmail.com');
-  copyBtn.textContent = 'Copied!';
+    try {
+        await navigator.clipboard.writeText('vmhosamani21@gmail.com');
+
+        copyBtn.textContent = 'Copied!';
+
+        setTimeout(() => {
+            copyBtn.textContent = 'Copy: vmhosamani21@gmail.com';
+        }, 2000);
+
+    } catch (error) {
+        copyBtn.textContent = 'Copy failed!';
+        console.error('Clipboard error:', error);
+    }
 });
 
 document.querySelector('.btn').addEventListener('click',()=>{
@@ -14,10 +30,10 @@ document.querySelector('.btn').addEventListener('click',()=>{
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (entry.intersectionRatio >= 0.15) {
-      entry.target.classList.add('show');
-    } else if (!entry.isIntersecting) {
-      entry.target.classList.remove('show');
-    }
+    entry.target.classList.add('show');
+} else {
+    entry.target.classList.remove('show');
+}
   });
 }, { threshold: [0, 0.15] });
 
@@ -31,10 +47,18 @@ document.querySelectorAll('.details-text, .section-header, .project-header, .ser
 const bar = document.createElement('div');
 bar.className = 'progress';
 document.body.appendChild(bar);
-window.addEventListener('scroll', () => {
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  bar.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
-});
+function updateProgress() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+
+    const progress = max > 0 ? window.scrollY / max : 0;
+
+    bar.style.transform = `scaleX(${progress})`;
+}
+
+window.addEventListener('scroll', updateProgress);
+window.addEventListener('resize', updateProgress);
+
+updateProgress();
 
 // Light that follows the mouse on cards
 document.querySelectorAll('.service-box1, .service-box2, .projects-box1, .projects-box2')
