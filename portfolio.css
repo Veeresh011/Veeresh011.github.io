@@ -480,3 +480,61 @@ nav{ background: rgba(27, 37, 89, 0.85); }
         font-size: 0.9rem;
     }
 }
+
+
+/* ---------- Animations ---------- */
+@keyframes slideUp { from { opacity: 0; translate: 0 40px; } }
+@keyframes float { 50% { translate: 0 -14px; } }
+@keyframes glow { 50% { box-shadow: 0 0 60px rgba(127, 233, 245, 0.7); } }
+
+.details-text > * { animation: slideUp 0.8s ease both; }
+.details-text h2 { animation-delay: 0.2s; }
+.details-text p { animation-delay: 0.4s; }
+.image-frame { animation: float 4s ease-in-out infinite, glow 4s ease-in-out infinite; }
+
+.nav-links a { position: relative; }
+.nav-links a::after {
+  content: ""; position: absolute; left: 0; bottom: -4px;
+  width: 0; height: 2px; background: var(--pink); transition: width 0.3s;
+}
+.nav-links a:hover::after { width: 100%; }
+
+.reveal { opacity: 0; translate: 0 50px; transition: opacity 0.8s, translate 0.8s, transform 0.2s, border-color 0.2s; }
+.reveal.show { opacity: 1; translate: 0 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .details-text > *, .image-frame { animation: none; }
+  .reveal { opacity: 1; translate: 0 0; transition: none; }
+}
+
+/* ---------- Progress bar, shimmer, spotlight ---------- */
+.progress {
+  position: fixed; top: 0; left: 0; z-index: 200;
+  height: 4px; width: 100%; transform-origin: left; transform: scaleX(0);
+  background: linear-gradient(90deg, var(--cyan), var(--pink));
+}
+.cta h2 span {
+  background: linear-gradient(90deg, #ff6fd8, #7fe9f5, #ff6fd8);
+  background-size: 200% auto;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+@keyframes shimmer { to { background-position: 200% center; } }
+
+.service-box1, .service-box2, .projects-box1, .projects-box2 {
+  background-image: radial-gradient(250px circle at var(--x, -300px) var(--y, -300px), rgba(127, 233, 245, 0.25), transparent);
+}
+@media (prefers-reduced-motion: reduce) { .cta h2 span { animation: none; } }
+
+/* ---------- Cursor effect ---------- */
+.cursor-dot, .cursor-ring {
+  position: fixed; top: 0; left: 0; z-index: 999;
+  border-radius: 50%; pointer-events: none; translate: -100px -100px;
+}
+.cursor-dot { width: 8px; height: 8px; margin: -4px; background: var(--pink); }
+.cursor-ring {
+  width: 36px; height: 36px; margin: -18px; border: 2px solid var(--cyan);
+  transition: translate 0.15s ease-out, scale 0.2s, background 0.2s;
+}
+.cursor-ring.big { scale: 1.6; background: rgba(255, 111, 216, 0.15); }
